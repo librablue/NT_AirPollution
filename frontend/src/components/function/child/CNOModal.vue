@@ -47,9 +47,8 @@ export default {
 			const currentRocYear = new Date().getFullYear() - 1911;
 			const options = [];
 
-			// 產生今年至未來 30 年的選單
-			for (let i = 0; i < 30; i++) {
-				const year = currentRocYear - i; // 若需要「往前 30 年」，改為 currentRocYear - i
+			// 產生過去 30 年到未來 2 年的選單（新到舊）
+			for (let year = currentRocYear + 2; year >= currentRocYear - 30; year--) {
 				options.push({
 					label: `${year} 年`,
 					value: year
