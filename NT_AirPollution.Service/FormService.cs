@@ -2098,16 +2098,21 @@ namespace NT_AirPollution.Service
                 doc.Range.Replace("{S_AMT}", form.S_AMT.GetValueOrDefault().ToString("N0"));
                 doc.Range.Replace("{S_AMT2}", form.S_AMT2.GetValueOrDefault().ToString("N0"));
 
-                if (form.S_AMT2.GetValueOrDefault() > form.S_AMT.GetValueOrDefault())
+                if (form.FormB.PRE_C_AMT > 0)
+                {
+                    doc.Range.Replace("{DiffStr}", "結算應退已缴空污費");
+                    doc.Range.Replace("{DiffAmt}", form.FormB.PRE_C_AMT.Value.ToString("N0"));
+                }
+                else if (form.FormB.PRE_C_AMT1 > 0)
                 {
                     doc.Range.Replace("{DiffStr}", "結算應補繳交空污費");
+                    doc.Range.Replace("{DiffAmt}", form.FormB.PRE_C_AMT1.Value.ToString("N0"));
                 }
                 else
                 {
-                    doc.Range.Replace("{DiffStr}", "結算應退已缴空污費");
+                    doc.Range.Replace("{DiffStr}", "結算應補繳交空污費");
+                    doc.Range.Replace("{DiffAmt}", "0");
                 }
-
-                doc.Range.Replace("{DiffAmt}", Math.Abs(form.S_AMT.GetValueOrDefault() - form.S_AMT2.GetValueOrDefault()).ToString("N0"));
 
                 var payment = form.Payments.FirstOrDefault(o => o.Term == "01");
                 if(payment != null && payment.Penalty.HasValue)
